@@ -36,6 +36,11 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.flywaydb:flyway-core'
     implementation 'org.flywaydb:flyway-database-postgresql'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9'
+    implementation 'org.modelmapper:modelmapper:3.2.0'
+    implementation 'io.jsonwebtoken:jjwt:0.12.6'
+    implementation 'io.minio:minio:8.5.10'
+
 //    implementation 'org.springframework.ai:spring-ai-advisors-vector-store'
 //    implementation 'org.springframework.ai:spring-ai-starter-model-openai'
 //    implementation 'org.springframework.ai:spring-ai-starter-vector-store-chroma'

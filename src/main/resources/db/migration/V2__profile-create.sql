@@ -1,0 +1,2 @@
+INSERT INTO profile(full_name,email,password,status,role,deleted)
+VALUES ('Ali Aliyev','hojiakbarandaqulov@gmail.com','$2a$10$urVYi.cESU0rGV3y.jyKp.I8zoVTYMsnUGeN6bcuUXwEAvfwLqczO','ACTIVE','ROLE_ADMIN',true)
