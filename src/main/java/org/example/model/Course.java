@@ -1,0 +1,15 @@
+package org.example.model;
+
+import jakarta.persistence.Entity;
+import lombok.Getter;
+import lombok.Setter;
+import org.example.model.base.BaseEntity;
+
+@Entity
+@Getter
+@Setter
+public class Course extends BaseEntity {
+    private String name;
+    private String description;
+    private Double price;
+}

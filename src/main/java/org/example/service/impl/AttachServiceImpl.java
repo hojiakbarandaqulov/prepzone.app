@@ -42,7 +42,6 @@ public class AttachServiceImpl implements AttachService {
             String extension = originalName.substring(originalName.lastIndexOf('.') + 1);
             String key = UUID.randomUUID().toString();
 
-            // Upload to MinIO
             try (InputStream inputStream = file.getInputStream()) {
                 minioClient.putObject(
                         PutObjectArgs.builder()
@@ -64,16 +63,12 @@ public class AttachServiceImpl implements AttachService {
 
             AttachDTO dto = new AttachDTO();
             dto.setId(entity.getId());
-            dto.setOriginalName(entity.getOriginalName());
-            dto.setExtension(entity.getExtension());
             dto.setUrl(endpoint + "/" + bucketName + "/" + key);
             return dto;
         } catch (Exception e) {
             throw new RuntimeException("File upload error: " + e.getMessage(), e);
         }
     }
-
-
 
     @Override
     public boolean delete(String id) {
