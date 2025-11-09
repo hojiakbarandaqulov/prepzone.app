@@ -1,6 +1,7 @@
 package org.example.repository;
 
 import org.example.model.base.BaseEntity;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

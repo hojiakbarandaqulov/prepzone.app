@@ -2,8 +2,10 @@ package org.example.repository.impl;
 
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
+import org.example.exp.AppBadException;
 import org.example.model.base.BaseEntity;
 import org.example.repository.BaseRepository;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -31,6 +33,7 @@ public class BaseRepositoryImpl<T extends BaseEntity> extends SimpleJpaRepositor
         Optional<T> entityOpt = findById(id);
         return entityOpt.filter(entity -> !entity.getDeleted());
     }
+
 
 
     @Transactional
