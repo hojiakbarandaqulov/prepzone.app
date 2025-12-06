@@ -15,7 +15,7 @@ public class ProfileController {
     private final ProfileService profileService;
 
     @PutMapping("update/detail")
-    public ApiResponse<String> updateProfile(@RequestBody @Valid ProfileUpdateDetailDTO profile) {
+    public ApiResponse<ProfileUpdateDetailDTO> updateProfile(@RequestBody @Valid ProfileUpdateDetailDTO profile) {
         return profileService.updateDetail(profile);
     }
 

@@ -5,8 +5,12 @@ import lombok.RequiredArgsConstructor;
 import org.example.dto.ApiResponse;
 import org.example.dto.course.CourseCreateDTO;
 import org.example.dto.course.CourseDTO;
+import org.example.dto.course.CourseUpdateDTO;
 import org.example.model.Course;
 import org.example.service.CourseService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,8 +27,26 @@ public class CourseController {
     }
 
     @PreAuthorize("hasAnyRole('ROLE_USER', 'ROLE_ADMIN')")
-    @GetMapping("get/{id}")
+    @GetMapping("/{id}")
     public ApiResponse<CourseDTO> getCourse(@PathVariable Long id) {
        return courseService.getById(id);
+    }
+
+    @PreAuthorize("hasAnyRole('ROLE_USER', 'ROLE_ADMIN')")
+    @GetMapping
+    public ApiResponse<Page<CourseDTO>> getCourses(Pageable pageable){
+        return courseService.getCourses(pageable);
+    }
+
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    @PutMapping("update")
+    public ApiResponse<String> courseUpdate(@RequestBody @Valid CourseUpdateDTO courseUpdateDTO){
+        return courseService.courseUpdate(courseUpdateDTO);
+    }
+
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    @DeleteMapping("{id}")
+    public ApiResponse<String> courseDelete(@PathVariable Long id){
+        return courseService.deleteCourse(id);
     }
 }

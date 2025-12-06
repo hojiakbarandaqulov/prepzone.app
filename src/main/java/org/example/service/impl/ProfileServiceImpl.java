@@ -34,10 +34,13 @@ public class ProfileServiceImpl implements ProfileService {
     private final EmailHistoryService emailHistoryService;
     private final AttachService attachService;
 
-    public ApiResponse<String> updateDetail(ProfileUpdateDetailDTO updateDetailDTO) {
+    public ApiResponse<ProfileUpdateDetailDTO> updateDetail(ProfileUpdateDetailDTO updateDetailDTO) {
         Long profileId = SpringSecurityUtil.getProfileId();
         profileRepository.updateDetail(profileId, updateDetailDTO.getFullName());
-        return new ApiResponse<>("profile detail update success");
+        Profile profile=getById(profileId);
+        ProfileUpdateDetailDTO profileUpdateDetailDTO = new ProfileUpdateDetailDTO();
+        profileUpdateDetailDTO.setFullName(profile.getFullName());
+        return new ApiResponse<>(profileUpdateDetailDTO);
     }
 
     public ApiResponse<String> updatePassword(ProfileUpdatePasswordDTO profileDTO) {
@@ -52,6 +55,7 @@ public class ProfileServiceImpl implements ProfileService {
     @Override
     public ApiResponse<ProfileUpdateDetailDTO> getProfile() {
         Long profileId = SpringSecurityUtil.getProfileId();
+        assert profileId != null;
         Optional<Profile> profile = profileRepository.findById(profileId);
         if (profile.isEmpty()) {
             throw new AppBadException("profile not found");

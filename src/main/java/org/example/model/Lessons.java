@@ -1,11 +1,11 @@
 package org.example.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.example.model.base.BaseEntity;
+
+import java.util.Set;
 
 @Entity
 @Getter
@@ -16,7 +16,7 @@ public class Lessons extends BaseEntity {
     private String lessonExplanation;
     @Column(columnDefinition = "text")
     private String lessonConfirmTest;
-
+    private String videoLink;
     @ManyToOne
     private Course course;
 }

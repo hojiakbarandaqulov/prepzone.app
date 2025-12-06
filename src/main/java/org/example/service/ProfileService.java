@@ -18,7 +18,7 @@ import java.util.Optional;
 
 public interface ProfileService {
 
-     ApiResponse<String> updateDetail(ProfileUpdateDetailDTO updateDetailDTO);
+     ApiResponse<ProfileUpdateDetailDTO> updateDetail(ProfileUpdateDetailDTO updateDetailDTO);
      ApiResponse<String> updatePassword(ProfileUpdatePasswordDTO profileDTO);
 //     ApiResponse<String> updatePhoto(String photoId);
 
