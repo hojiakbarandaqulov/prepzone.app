@@ -3,6 +3,7 @@ package org.example.service;
 import org.example.dto.ApiResponse;
 import org.example.dto.course.CourseCreateDTO;
 import org.example.dto.course.CourseDTO;
+import org.example.dto.course.CourseRoadmapDTO;
 import org.example.dto.course.CourseUpdateDTO;
 import org.example.model.Course;
 import org.springframework.data.domain.Page;
@@ -25,4 +26,5 @@ public interface CourseService {
     Course get(Long id);
 
 
+    ApiResponse<CourseRoadmapDTO> getRoadmap(Long id);
 }

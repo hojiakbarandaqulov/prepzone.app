@@ -5,6 +5,7 @@ import org.example.dto.ApiResponse;
 import org.example.dto.profile.ProfileUpdateDetailDTO;
 import org.example.dto.profile.ProfileUpdatePasswordDTO;
 import org.example.dto.profile.ProfileUpdatePhoto;
+import org.example.dto.profile.ProfileViewDTO;
 import org.example.model.Profile;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -29,4 +30,6 @@ public interface ProfileService {
      ApiResponse<String> updatePhoto(ProfileUpdatePhoto photoId);
 
      ApiResponse<ProfileUpdatePhoto> getProfilePhoto();
+
+    ApiResponse<Page<ProfileViewDTO>> getAllProfile(Pageable pageable);
 }

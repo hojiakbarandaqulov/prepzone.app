@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.dto.ApiResponse;
 import org.example.dto.course.CourseCreateDTO;
 import org.example.dto.course.CourseDTO;
+import org.example.dto.course.CourseRoadmapDTO;
 import org.example.dto.course.CourseUpdateDTO;
 import org.example.exp.AppBadException;
 import org.example.model.Course;
@@ -59,5 +60,13 @@ public class CourseServiceImpl implements CourseService {
     @Override
     public Course get(Long id) {
         return courseRepository.findByIdAndDeletedFalse(id).orElseThrow(()->new AppBadException("Course not found"));
+    }
+
+    @Override
+    public ApiResponse<CourseRoadmapDTO> getRoadmap(Long id) {
+        Course course = get(id);
+        CourseRoadmapDTO courseDTO=new CourseRoadmapDTO();
+        courseDTO.setRoadmap(course.getRoadmap());
+        return ApiResponse.ok(courseDTO);
     }
 }

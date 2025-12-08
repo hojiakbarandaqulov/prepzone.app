@@ -15,7 +15,7 @@ public class Lessons extends BaseEntity {
     @Column(columnDefinition = "text")
     private String lessonExplanation;
     @Column(columnDefinition = "text")
-    private String lessonConfirmTest;
+    private String lessonHomework;
     private String videoLink;
     @ManyToOne
     private Course course;

@@ -15,8 +15,8 @@ public class LessonCreateDTO {
     private String lessonName;
     @NotBlank(message = "lessonExplanation required")
     private String lessonExplanation;
-    @NotBlank(message = "lessonConfirmTest")
-    private String lessonConfirmTest;
+    @NotBlank(message = "lessonHomework")
+    private String lessonHomework;
     @NotBlank(message = "videoLink required")
     private String videoLink;
 }

@@ -5,6 +5,7 @@ import org.example.dto.ApiResponse;
 import org.example.dto.profile.ProfileUpdateDetailDTO;
 import org.example.dto.profile.ProfileUpdatePasswordDTO;
 import org.example.dto.profile.ProfileUpdatePhoto;
+import org.example.dto.profile.ProfileViewDTO;
 import org.example.exp.AppBadException;
 import org.example.model.Attach;
 import org.example.model.Profile;
@@ -15,12 +16,16 @@ import org.example.service.EmailSendingService;
 import org.example.service.ProfileService;
 import org.example.util.EmailUtil;
 import org.example.util.SpringSecurityUtil;
+import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
@@ -32,6 +37,7 @@ public class ProfileServiceImpl implements ProfileService {
     private final EmailSendingService emailSendingService;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
     private final EmailHistoryService emailHistoryService;
+    private final ModelMapper modelMapper;
     private final AttachService attachService;
 
     public ApiResponse<ProfileUpdateDetailDTO> updateDetail(ProfileUpdateDetailDTO updateDetailDTO) {
@@ -87,6 +93,12 @@ public class ProfileServiceImpl implements ProfileService {
         ProfileUpdatePhoto photoUpdatePhoto = new ProfileUpdatePhoto();
         photoUpdatePhoto.setPhotoId(profile.get().getPhoto().getId());
         return ApiResponse.ok(photoUpdatePhoto);
+    }
+
+    @Override
+    public ApiResponse<Page<ProfileViewDTO>> getAllProfile(Pageable pageable) {
+        Page<Profile> all = profileRepository.findAll(pageable);
+        return ApiResponse.ok(all.map(profiles -> modelMapper.map(profiles, ProfileViewDTO.class)));
     }
 
     public Profile getById(Long id) {

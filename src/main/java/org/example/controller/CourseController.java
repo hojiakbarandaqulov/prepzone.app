@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.dto.ApiResponse;
 import org.example.dto.course.CourseCreateDTO;
 import org.example.dto.course.CourseDTO;
+import org.example.dto.course.CourseRoadmapDTO;
 import org.example.dto.course.CourseUpdateDTO;
 import org.example.model.Course;
 import org.example.service.CourseService;
@@ -36,6 +37,11 @@ public class CourseController {
     @GetMapping
     public ApiResponse<Page<CourseDTO>> getCourses(Pageable pageable){
         return courseService.getCourses(pageable);
+    }
+
+    @GetMapping("get/roadmap/{id}")
+    public ApiResponse<CourseRoadmapDTO> getRoadmap(@PathVariable Long id){
+        return courseService.getRoadmap(id);
     }
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")

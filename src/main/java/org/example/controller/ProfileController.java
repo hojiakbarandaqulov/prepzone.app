@@ -3,8 +3,13 @@ package org.example.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.dto.ApiResponse;
+import org.example.dto.auth.ProfileDTO;
 import org.example.dto.profile.ProfileUpdateDetailDTO;
+import org.example.dto.profile.ProfileViewDTO;
 import org.example.service.ProfileService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.example.dto.profile.ProfileUpdatePhoto;
 
@@ -33,5 +38,11 @@ public class ProfileController {
     @GetMapping("profile/photo")
     public ApiResponse<ProfileUpdatePhoto> getProfilePhoto() {
        return profileService.getProfilePhoto();
+    }
+
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    @GetMapping("getAll")
+    public ApiResponse<Page<ProfileViewDTO>> getAllProfile(Pageable pageable) {
+       return profileService.getAllProfile(pageable);
     }
 }
