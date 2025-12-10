@@ -30,6 +30,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+        String path = request.getServletPath();
+
+        if (path.startsWith("/api/auth/")) {
+            return true;
+        }
         AntPathMatcher pathMatcher = new AntPathMatcher();
         return Arrays
                 .stream(SecurityConfig.AUTH_WHITELIST)

@@ -1,6 +1,7 @@
 package org.example.controller;
 
 
+import jakarta.annotation.security.PermitAll;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.dto.ApiResponse;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("auth")
+@RequestMapping("api/auth")
 public class AuthController {
     private final AuthService authService;
 
@@ -29,6 +30,7 @@ public class AuthController {
         return authService.login(dto);
     }
 
+    @PermitAll
     @GetMapping(value = "verification/{token}")
     public ApiResponse<String> verification(@PathVariable("token") String token) {
         return authService.verification(token);

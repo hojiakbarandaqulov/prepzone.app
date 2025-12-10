@@ -15,7 +15,7 @@ import org.example.dto.profile.ProfileUpdatePhoto;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("profile")
+@RequestMapping("api/profile")
 public class ProfileController {
     private final ProfileService profileService;
 
@@ -35,7 +35,7 @@ public class ProfileController {
        return profileService.updatePhoto(photoId);
     }
 
-    @GetMapping("profile/photo")
+    @GetMapping("photo")
     public ApiResponse<ProfileUpdatePhoto> getProfilePhoto() {
        return profileService.getProfilePhoto();
     }

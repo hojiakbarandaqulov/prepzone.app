@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("lesson")
+@RequestMapping("api/lesson")
 public class LessonController {
 
     private final LessonService lessonService;
@@ -45,7 +45,8 @@ public class LessonController {
         return lessonService.update(id,lessonCreateDTO);
     }
 
-    @GetMapping("for/user")
+    @PermitAll
+    @GetMapping("for/user/{courseId}")
     public ApiResponse<Page<UserLessonDTO>> getLessonsForUser(
             @PathVariable Long courseId,
             @RequestParam(defaultValue = "0") int page,

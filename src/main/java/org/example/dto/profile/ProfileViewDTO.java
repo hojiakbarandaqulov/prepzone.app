@@ -11,6 +11,7 @@ import org.example.enums.Role;
 @Getter
 @Setter
 public class ProfileViewDTO {
+    private Long id;
     private String fullName;
     private String email;
     private GeneralStatus status;

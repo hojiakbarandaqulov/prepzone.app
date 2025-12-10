@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("course")
+@RequestMapping("api/course")
 public class CourseController {
     private final CourseService courseService;
 

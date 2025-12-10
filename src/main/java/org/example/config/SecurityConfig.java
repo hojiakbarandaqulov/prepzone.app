@@ -31,7 +31,7 @@ public class SecurityConfig {
 
 
     public static final String[] AUTH_WHITELIST = {
-            "/api/v1/auth/**",
+            "/api/auth/**",
             "/profile/authorization",
             "/swagger-ui/**",
             "/v3/api-docs",
@@ -61,9 +61,12 @@ public class SecurityConfig {
                     .requestMatchers("/swagger-ui/**").permitAll()
                     .requestMatchers("/webjars/**").permitAll()
                     .requestMatchers("/swagger-ui.html").permitAll()
-                    .requestMatchers("/auth/**").permitAll()
-                    .requestMatchers("/profile/update/detail").permitAll()
-                    .requestMatchers("/profile/profile/photo").permitAll()
+                    .requestMatchers("/api/auth/**").permitAll()
+                    .requestMatchers("/api/profile/update/detail").permitAll()
+                    .requestMatchers("/api/profile/update/photo").permitAll()
+                    .requestMatchers("/api/profile/profile/photo").permitAll()
+                    .requestMatchers("/api/attach/**").permitAll()
+                    .requestMatchers("/api/chat/**").permitAll()
                     .anyRequest()
                     .authenticated();
         }).addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

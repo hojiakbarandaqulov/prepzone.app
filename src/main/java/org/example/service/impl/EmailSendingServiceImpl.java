@@ -57,12 +57,12 @@ public class EmailSendingServiceImpl implements EmailSendingService {
                 "display: inline-block;\n" +
                 "text-decoration: none;\n" +
                 "collapse: white;\n" +
-                "background-color:  indianred;\" href=\"%s:%s/auth/verification/%s\"\n" +
+                "background-color:  indianred;\" href=\"%s/api/auth/verification/%s\"\n" +
                 "target=\"_blank\"> Click\n" +
                 "    there</a></p>\n" +
                 "</body>\n" +
                 "</html>";
-        body = String.format(body, serverDomain,serverPort, JwtUtil.encode(profileId, email));
+        body = String.format(body, serverDomain,JwtUtil.encode(profileId, email));
         sendMimeEmail(email, subject, body);
     }
 

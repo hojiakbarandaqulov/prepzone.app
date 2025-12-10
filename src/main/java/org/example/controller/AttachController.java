@@ -18,7 +18,7 @@ import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("attach")
+@RequestMapping("api/attach")
 public class AttachController {
     private final AttachService attachService;
 
