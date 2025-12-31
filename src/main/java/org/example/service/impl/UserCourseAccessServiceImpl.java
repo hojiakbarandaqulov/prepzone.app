@@ -1,5 +1,6 @@
 package org.example.service.impl;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.example.dto.user_course_access.UserCourseAccessDTO;
 import org.example.model.Course;
@@ -22,6 +23,7 @@ public class UserCourseAccessServiceImpl implements UserCourseAccessService {
     private final ModelMapper modelMapper;
 
     @Override
+    @Transactional
     public UserCourseAccess getOrCreate(Long userId, Long courseId) {
         return accessRepository.findByUserIdAndCourseId(userId, courseId)
                 .orElseGet(() -> {

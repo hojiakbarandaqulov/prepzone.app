@@ -21,7 +21,6 @@ public class CourseAccessController {
     private final UserCourseAccessService accessService;
     private final AuthService authService;
 
-    // Max blokni qo'lda o'rnatish (masalan, 2 => 10 ta dars)
     @PostMapping("set")
     public ApiResponse<UserCourseAccessDTO> setAccess(
             @RequestParam Long userId,
@@ -31,7 +30,6 @@ public class CourseAccessController {
         return ApiResponse.ok(access);
     }
 
-    // Keyingi 5 ta darsni ochish (blokni +1)
     @PostMapping("/increase")
     public ApiResponse<UserCourseAccessDTO> increaseAccess(
             @RequestParam Long userId,

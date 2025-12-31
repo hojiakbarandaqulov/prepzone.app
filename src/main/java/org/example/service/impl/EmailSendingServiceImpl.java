@@ -39,30 +39,47 @@ public class EmailSendingServiceImpl implements EmailSendingService {
     @Override
     public void sendRegistrationEmail(String email, Long profileId) {
         String subject = "Complete registration";
-        String body = "<!DOCTYPE html>\n" +
-                "<html lang=\"en\">\n" +
-                "<head>\n" +
-                "    <meta charset=\"UTF-8\">\n" +
-                "    <title>Title</title>\n" +
-                "    <style>\n" +
-                "        .button:hover {\n" +
-                "            background-color: #dd4444;\n" +
-                "        }\n" +
-                "    </style>\n" +
-                "</head>\n" +
-                "<body>\n" +
-                "\n" +
-                "<h1>Complete registration verification</h1>\n" +
-                "<p>Please click to button for completing registration: <a style=\"padding: 10px 30px;\n" +
-                "display: inline-block;\n" +
-                "text-decoration: none;\n" +
-                "collapse: white;\n" +
-                "background-color:  indianred;\" href=\"%s/api/auth/verification/%s\"\n" +
-                "target=\"_blank\"> Click\n" +
-                "    there</a></p>\n" +
-                "</body>\n" +
-                "</html>";
-        body = String.format(body, serverDomain,JwtUtil.encode(profileId, email));
+
+        String verificationToken = JwtUtil.encode(profileId);
+
+        String verificationUrl = serverDomain + "/api/auth/verification/" + verificationToken;
+
+        String body = """
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Complete Registration</title>
+                    <style>
+                        body {
+                            font-family: Arial, sans-serif;
+                            background-color: #f4f4f4;
+                            padding: 20px;
+                        }
+                        .button {
+                            padding: 10px 30px;
+                            display: inline-block;
+                            text-decoration: none;
+                            color: white;
+                            background-color: indianred;
+                            border-radius: 5px;
+                            margin: 10px 0;
+                        }
+                        .button:hover {
+                            background-color: #dd4444;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>Complete registration verification</h1>
+                    <p>Please click the button to complete registration:</p>
+                    <a class="button" href="%s" target="_blank">Click here</a>
+                </body>
+                </html>
+                """;
+//        body = String.format(body, serverDomain,JwtUtil.encode(profileId, email));
+        body = String.format(body, verificationUrl, verificationUrl);
+
         sendMimeEmail(email, subject, body);
     }
 
@@ -71,13 +88,13 @@ public class EmailSendingServiceImpl implements EmailSendingService {
         String code = RandomUtil.getRandomCode();
         String subject = "Reset password Conformation";
         String body = "How are you. This is confirm code reset password send code: " + code;
-        checkAndSendMineEmail(username, subject, body,code);
+        checkAndSendMineEmail(username, subject, body, code);
     }
 
     private void checkAndSendMineEmail(String email, String subject, String body, String code) {
         Long count = emailHistoryService.getEmailCount(email);
         if (count >= 3) {
-            throw  new AppBadException("email reached sms");
+            throw new AppBadException("email reached sms");
         }
 
         sendMimeEmail(email, subject, body);
@@ -92,9 +109,7 @@ public class EmailSendingServiceImpl implements EmailSendingService {
             helper.setTo(email);
             helper.setSubject(subject);
             helper.setText(body, true);
-            CompletableFuture.runAsync(() -> {
-                mailSender.send(msg);
-            });
+            mailSender.send(msg);
         } catch (MessagingException e) {
             throw new RuntimeException(e);
         }
