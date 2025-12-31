@@ -16,16 +16,15 @@ public class JwtUtil {
     private static final int tokenLiveTime = 1000 * 3600 * 96; // 2-day
     private static final String secretKey = "verylongmazgiskjdhskjdhadasdasgfgdfgdfdftrhdgrgefergetdgsfegvergdgsbdzsfbvgdsetbgrFLKWRMFKJERNGVSFUOISNIUVNSDBFIUSHIULFHWAUOIESIUOFIOEJOIGJMKLDFMGghjgjOTFIJBP";
 
-    public static String encode(Long profileId, String email) {
-        return Jwts
-                .builder()
-                .subject(email)
+    public static String encode(Long profileId) {
+        return Jwts.builder()
                 .subject(String.valueOf(profileId))
-                .issuedAt(new Date(System.currentTimeMillis()))
-                .expiration(new Date(System.currentTimeMillis() + (tokenLiveTime)))
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + tokenLiveTime))
                 .signWith(getSignInKey())
                 .compact();
     }
+
     public static String encode(String username, Long profileId, Role roleList) {
 
         Map<String, String> claims = new HashMap<>();
@@ -43,20 +42,26 @@ public class JwtUtil {
     }
 
     public static JwtDTO decode(String token) {
-        Claims claims = Jwts
-                .parser()
+        Claims claims = Jwts.parser()
                 .verifyWith(getSignInKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-        String username = claims.getSubject();
-        String id = String.valueOf(claims.get("id"));
-        String strRoles = (String) claims.get("roles");
+
+        String idClaim = claims.get("id", String.class);
+        String id = (idClaim != null) ? idClaim : claims.getSubject();
+
+        String email = claims.get("email", String.class);
+
+        String strRoles = claims.get("roles", String.class);
+
         if (strRoles != null) {
-            Role profileRole = Role.valueOf(strRoles);
-            return new JwtDTO(id,username,profileRole);
+            Role role = Role.valueOf(strRoles);
+            String emailCheck = claims.getSubject();
+            return new JwtDTO(id, emailCheck, role);
         }
-        return new JwtDTO(id);
+
+        return new JwtDTO(id, email);
     }
 
     public static Long decodeVerRegToken(String token) {
@@ -68,6 +73,7 @@ public class JwtUtil {
                 .getPayload();
         return Long.valueOf(claims.getSubject());
     }
+
     private static SecretKey getSignInKey() {
         byte[] keyBytes = Base64.getUrlDecoder().decode(secretKey);
         return  Keys.hmacShaKeyFor(keyBytes);

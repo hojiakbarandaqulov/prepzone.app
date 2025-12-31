@@ -14,19 +14,13 @@ import org.example.service.AttachService;
 import org.example.service.EmailHistoryService;
 import org.example.service.EmailSendingService;
 import org.example.service.ProfileService;
-import org.example.util.EmailUtil;
 import org.example.util.SpringSecurityUtil;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -86,6 +80,7 @@ public class ProfileServiceImpl implements ProfileService {
     @Override
     public ApiResponse<ProfileUpdatePhoto> getProfilePhoto() {
         Long profileId = SpringSecurityUtil.getProfileId();
+        assert profileId != null;
         Optional<Profile> profile = profileRepository.findById(profileId);
         if (profile.isEmpty()) {
             throw new AppBadException("profile not found");

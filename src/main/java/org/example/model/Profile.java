@@ -13,6 +13,7 @@ import org.example.model.base.BaseEntity;
 public class Profile extends BaseEntity {
     private String fullName;
 
+    @Column(unique = true)
     private String email;
 
     private String password;

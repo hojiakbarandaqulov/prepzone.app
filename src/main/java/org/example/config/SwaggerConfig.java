@@ -20,6 +20,7 @@ import java.util.List;
         bearerFormat = "JWT",
         in = SecuritySchemeIn.HEADER
 )
+
 public class SwaggerConfig {
     @Value("${server.url}")
     private String url;

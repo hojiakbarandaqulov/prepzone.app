@@ -13,7 +13,7 @@ public class JwtDTO {
     private String email;
     private Role role;
 
-    public JwtDTO(String id, String email, Role role) {
+    public JwtDTO(String id, String email,Role role) {
         this.id = id;
         this.email = email;
         this.role = role;
@@ -21,5 +21,10 @@ public class JwtDTO {
 
     public JwtDTO(String id) {
         this.id = id;
+    }
+
+    public JwtDTO(String id, String email) {
+        this.id = id;
+        this.email = email;
     }
 }
